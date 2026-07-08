@@ -1,0 +1,219 @@
+/* ================= GLOBAL CONFIGURATION ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #0f172a;
+    padding: 20px;
+}
+
+/* ================= SLIDER CONTAINER ================= */
+.calc-wrapper {
+    background: #1e293b;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: 340px;
+    /* Initial width when Scientific panel is closed */
+    overflow: hidden;
+}
+
+/* Expanded state class when Sci-mode is active */
+.calc-wrapper.scientific-active {
+    width: 620px;
+    /* Expands wider smoothly to handle side panel */
+}
+
+/* ================= HEADER CONTROL MODULE ================= */
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.brand-name {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.toggle-sci-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #38bdf8;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.toggle-sci-btn.active-mode {
+    background: #38bdf8;
+    color: #0f172a;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+}
+
+/* ================= DISPLAY PANEL ================= */
+.calc-screen {
+    background: #0f172a;
+    padding: 16px 20px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    min-height: 110px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.history-layer {
+    color: #64748b;
+    font-size: 1rem;
+    min-height: 22px;
+}
+
+.output-layer {
+    color: #f8fafc;
+    font-size: 2.6rem;
+    font-weight: 600;
+    margin-top: 4px;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* ================= KEYPAD SLIDING FLEX HOOKS ================= */
+.keyboard-container {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Scientific Side Panel Layout */
+.scientific-panel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 0;
+    /* Star hidden hidden */
+    opacity: 0;
+    pointer-events: none;
+    transition: width 0.4s, opacity 0.3s;
+}
+
+.calc-wrapper.scientific-active .scientific-panel {
+    width: 260px;
+    /* Takes up left wing spacing */
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Standard Side Panel Layout */
+.standard-panel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    flex: 1;
+    min-width: 292px;
+}
+
+/* ================= BUTTON COMPONENTS ================= */
+.btn {
+    border: none;
+    outline: none;
+    height: 56px;
+    border-radius: 14px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.span-two {
+    grid-column: span 2;
+}
+
+/* Styling profiles across button classes */
+.num-btn {
+    background: #334155;
+    color: #f8fafc;
+}
+
+.num-btn:hover {
+    background: #475569;
+}
+
+.ctrl-btn {
+    background: #475569;
+    color: #cbd5e1;
+}
+
+.ctrl-btn:hover {
+    background: #64748b;
+}
+
+.clear {
+    background: #ef4444;
+    color: #fff;
+}
+
+.clear:hover {
+    background: #f87171;
+}
+
+.sci-op {
+    background: rgba(56, 189, 248, 0.08);
+    color: #38bdf8;
+    font-size: 1rem;
+    border: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+.sci-op:hover {
+    background: #38bdf8;
+    color: #0f172a;
+}
+
+.op-btn {
+    background: #0284c7;
+    color: #fff;
+}
+
+.op-btn:hover {
+    background: #0ea5e9;
+}
+
+.equal-btn {
+    background: #10b981;
+    color: #fff;
+}
+
+.equal-btn:hover {
+    background: #34d399;
+}

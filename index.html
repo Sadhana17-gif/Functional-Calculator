@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Scientific Slider Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="calc-wrapper">
+        <div class="calc-header">
+            <span class="brand-name">Sadhana Matrix</span>
+            <button class="toggle-sci-btn" id="modeToggle" onclick="toggleScientificMode()">
+                Sci-Mode Off
+            </button>
+        </div>
+
+        <div class="calc-screen">
+            <div id="history-view" class="history-layer"></div>
+            <div id="output-view" class="output-layer">0</div>
+        </div>
+
+        <div class="keyboard-container">
+
+            <div class="scientific-panel" id="sciPanel">
+                <button class="btn sci-op" onclick="pressSci('sin')">sin</button>
+                <button class="btn sci-op" onclick="pressSci('cos')">cos</button>
+                <button class="btn sci-op" onclick="pressSci('tan')">tan</button>
+                <button class="btn sci-op" onclick="pressSci('sqrt')">&radic;</button>
+
+                <button class="btn sci-op" onclick="pressSci('log')">log</button>
+                <button class="btn sci-op" onclick="pressSci('ln')">ln</button>
+                <button class="btn sci-op" onclick="pressSci('pow')">x&sup2;</button>
+                <button class="btn sci-op" onclick="pressSci('exp')">x&sup3;</button>
+
+                <button class="btn sci-op" onclick="pressSci('pi')">&pi;</button>
+                <button class="btn sci-op" onclick="pressSci('e')">e</button>
+                <button class="btn sci-op" onclick="pressSci('abs')">abs</button>
+                <button class="btn sci-op" onclick="pressSci('fact')">n!</button>
+            </div>
+
+            <div class="standard-panel">
+                <button class="btn ctrl-btn clear" onclick="pressAction('AC')">AC</button>
+                <button class="btn ctrl-btn" onclick="pressAction('DEL')">⌫</button>
+                <button class="btn ctrl-btn" onclick="pressAction('%')">%</button>
+                <button class="btn op-btn" onclick="pressOp('/')">&divide;</button>
+
+                <button class="btn num-btn" onclick="pressNum('7')">7</button>
+                <button class="btn num-btn" onclick="pressNum('8')">8</button>
+                <button class="btn num-btn" onclick="pressNum('9')">9</button>
+                <button class="btn op-btn" onclick="pressOp('*')">&times;</button>
+
+                <button class="btn num-btn" onclick="pressNum('4')">4</button>
+                <button class="btn num-btn" onclick="pressNum('5')">5</button>
+                <button class="btn num-btn" onclick="pressNum('6')">6</button>
+                <button class="btn op-btn" onclick="pressOp('-')">&minus;</button>
+
+                <button class="btn num-btn" onclick="pressNum('1')">1</button>
+                <button class="btn num-btn" onclick="pressNum('2')">2</button>
+                <button class="btn num-btn" onclick="pressNum('3')">3</button>
+                <button class="btn op-btn" onclick="pressOp('+')">+</button>
+
+                <button class="btn num-btn span-two" onclick="pressNum('0')">0</button>
+                <button class="btn num-btn" onclick="pressDecimal('.')">.</button>
+                <button class="btn equal-btn" onclick="executeCalculation()">=</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
